@@ -1,0 +1,9 @@
+{
+  "name": "Romanien Protection Limited",
+  "short_name": "Romanien Protection",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#071b3b",
+  "theme_color": "#071b3b",
+  "icons": []
+}
