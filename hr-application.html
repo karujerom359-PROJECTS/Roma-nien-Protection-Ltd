@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Professional employment application portal.">
+  <title>Careers | Employment Application</title>
+  <style>
+    :root{--navy:#10243a;--blue:#1769aa;--pale:#eef4f9;--ink:#1d2935;--muted:#637386;--line:#d9e2eb;--white:#fff;--green:#16794b}
+    *{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:var(--ink);font:15px/1.55 Arial,Helvetica,sans-serif}
+    .topbar{background:var(--navy);color:#fff;padding:18px 24px}.topbar-inner{max-width:1050px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{font-weight:700;letter-spacing:.08em;font-size:18px}.brand small{display:block;font-size:11px;font-weight:400;letter-spacing:.18em;color:#b8c8d8}
+    .topbar a{color:#dce9f5;text-decoration:none;font-size:13px}
+    .hero{background:linear-gradient(120deg,#10243a,#174c78);color:#fff;padding:48px 24px 54px}.hero-inner{max-width:1050px;margin:auto}
+    .eyebrow{color:#9ec9ed;text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:700}.hero h1{font-size:clamp(30px,5vw,44px);line-height:1.12;margin:12px 0}.hero p{max-width:650px;color:#d9e6f1;margin:0;font-size:16px}
+    main{max-width:900px;margin:-24px auto 50px;padding:0 18px}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 34px #10243a12;padding:30px}
+    .intro{margin-bottom:25px}.intro h2{margin:0 0 6px;font-size:22px;color:var(--navy)}.intro p{margin:0;color:var(--muted)}
+    .required-note{font-size:13px;color:var(--muted);margin:14px 0 22px}.required-note b{color:#b42318}
+    fieldset{border:0;border-top:1px solid var(--line);padding:22px 0 4px;margin:0 0 12px}legend{padding:0 12px 0 0;color:var(--navy);font-size:17px;font-weight:700}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 20px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}
+    label{font-weight:600;font-size:13px;color:#304256}label .req{color:#b42318}
+    input,select,textarea{width:100%;border:1px solid #cbd6e1;border-radius:7px;padding:11px 12px;background:#fff;color:var(--ink);font:14px Arial;outline:none}
+    input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1769aa18}
+    textarea{min-height:100px;resize:vertical}.hint{font-size:12px;color:var(--muted)}
+    .upload{border:1px dashed #aebdcb;background:#f8fafc;padding:13px;border-radius:8px}.upload input{border:0;padding:5px 0;background:transparent}
+    .actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:24px}.submit{border:0;background:var(--blue);color:white;border-radius:8px;padding:13px 22px;font-weight:700;font-size:15px;cursor:pointer}.submit:hover{background:#10558d}.submit:disabled{opacity:.6;cursor:wait}
+    .privacy{font-size:12px;color:var(--muted);max-width:480px}.status{display:none;margin-top:18px;padding:13px 15px;border-radius:8px;font-size:14px}.status.ok{display:block;background:#eaf7f0;color:#12623c}.status.err{display:block;background:#fff1f0;color:#a12620}
+    footer{text-align:center;padding:24px;color:#758496;font-size:12px}
+    @media(max-width:650px){.panel{padding:21px 17px}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.hero{padding:38px 20px 48px}.topbar{padding:16px 20px}}
+  </style>
+</head>
+<body>
+  <header class="topbar"><div class="topbar-inner">
+    <div class="brand">CAREERS<small>EMPLOYMENT OPPORTUNITIES</small></div>
+    <a href="mailto:romanien.hr@gmail.com">Contact Human Resources</a>
+  </div></header>
+  <section class="hero"><div class="hero-inner">
+    <div class="eyebrow">Join our team</div>
+    <h1>Build your future with us.</h1>
+    <p>Explore an opportunity, tell us about your experience, and submit your application securely through the form below.</p>
+  </div></section>
+  <main><form class="panel" id="applicationForm" action="/api/applications" method="post" enctype="multipart/form-data">
+    <div class="intro"><h2>Employment Application</h2><p>Please complete all required fields and attach your CV and cover letter.</p></div>
+    <div class="required-note"><b>*</b> Required fields. CV and cover letter are mandatory; supporting documents are optional.</div>
+
+    <fieldset><legend>1. Position details</legend><div class="grid">
+      <div class="field"><label for="role">Position / role applying for <span class="req">*</span></label>
+        <select id="role" name="role" required>
+          <option value="">Select a position</option>
+          <option>Administration</option><option>Human Resources</option><option>Finance / Accounting</option>
+          <option>Information Technology</option><option>Engineering / Technical</option><option>Operations</option>
+          <option>Sales / Marketing</option><option>Customer Service</option><option>Management / Leadership</option>
+          <option>Graduate / Internship</option><option>Other / General Application</option>
+        </select></div>
+      <div class="field"><label for="employment">Preferred employment type</label>
+        <select id="employment" name="employment_type"><option value="">Select preference</option><option>Full-time</option><option>Part-time</option><option>Contract</option><option>Temporary</option><option>Internship</option><option>Any suitable arrangement</option></select></div>
+      <div class="field full"><label for="otherRole">Specific job title / role details (if applicable)</label><input id="otherRole" name="other_role" maxlength="120" placeholder="Enter the exact job title or area of interest"></div>
+    </div></fieldset>
+
+    <fieldset><legend>2. Personal information</legend><div class="grid">
+      <div class="field"><label for="name">Full name <span class="req">*</span></label><input id="name" name="full_name" autocomplete="name" required maxlength="120"></div>
+      <div class="field"><label for="email">Email address <span class="req">*</span></label><input id="email" name="applicant_email" type="email" autocomplete="email" required maxlength="160"></div>
+      <div class="field"><label for="phone">Phone / WhatsApp number <span class="req">*</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" required maxlength="40"></div>
+      <div class="field"><label for="location">Current town / province / country</label><input id="location" name="location" autocomplete="address-level2" maxlength="120" placeholder="e.g. Lae, Morobe, Papua New Guinea"></div>
+      <div class="field"><label for="availability">When could you commence?</label><input id="availability" name="availability" placeholder="e.g. Immediately, or 2 weeks' notice"></div>
+      <div class="field"><label for="salary">Expected salary / remuneration (optional)</label><input id="salary" name="salary_expectation" maxlength="80" placeholder="Include currency and pay period"></div>
+    </div></fieldset>
+
+    <fieldset><legend>3. Qualifications and experience</legend><div class="grid">
+      <div class="field"><label for="qualification">Highest qualification</label><input id="qualification" name="highest_qualification" maxlength="150" placeholder="e.g. Diploma, Bachelor's degree"></div>
+      <div class="field"><label for="experience">Relevant work experience</label><select id="experience" name="experience_level"><option value="">Select experience</option><option>No formal experience</option><option>Less than 1 year</option><option>1–3 years</option><option>4–6 years</option><option>7–10 years</option><option>More than 10 years</option></select></div>
+      <div class="field full"><label for="skills">Key skills relevant to this role</label><textarea id="skills" name="key_skills" maxlength="1500" placeholder="List your relevant skills, licences, certifications or areas of expertise."></textarea></div>
+      <div class="field full"><label for="motivation">Why are you interested in this position?</label><textarea id="motivation" name="motivation" maxlength="2000" placeholder="Briefly explain your interest and what you could contribute."></textarea></div>
+    </div></fieldset>
+
+    <fieldset><legend>4. Required application documents</legend><div class="grid">
+      <div class="field"><label for="cv">Curriculum Vitae (CV) <span class="req">*</span></label><div class="upload"><input id="cv" name="cv" type="file" accept=".pdf,.doc,.docx" required></div><span class="hint">Required. PDF, DOC or DOCX; recommended maximum 10 MB.</span></div>
+      <div class="field"><label for="cover">Cover letter <span class="req">*</span></label><div class="upload"><input id="cover" name="cover_letter" type="file" accept=".pdf,.doc,.docx" required></div><span class="hint">Required. PDF, DOC or DOCX; recommended maximum 10 MB.</span></div>
+    </div></fieldset>
+
+    <fieldset><legend>5. Supporting documents (optional)</legend><div class="grid">
+      <div class="field full"><label for="supporting">Upload certificates, licences, references, portfolio or other supporting documents</label><div class="upload"><input id="supporting" name="supporting_documents" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" multiple></div><span class="hint">Optional. You may select multiple files. Recommended maximum 10 MB per file.</span></div>
+      <div class="field full"><label for="additional">Additional information (optional)</label><textarea id="additional" name="additional_information" maxlength="1500" placeholder="Anything else you would like the recruitment team to know."></textarea></div>
+    </div></fieldset>
+
+    <div class="field full"><label><input type="checkbox" name="declaration" value="yes" required style="width:auto;margin-right:7px"> I confirm that the information supplied is accurate and that the attached documents are mine. <span class="req">*</span></label></div>
+    <div class="actions"><button class="submit" id="submitBtn" type="submit">Submit application</button><div class="privacy">Your application is intended for the Human Resources team. Please do not upload passwords, bank details or unrelated sensitive information.</div></div>
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+  </form></main>
+  <footer>Recruitment Application Portal · Please ensure your contact details are correct before submitting.</footer>
+<script>
+(() => {
+  const form = document.getElementById('applicationForm');
+  const status = document.getElementById('status');
+  const button = document.getElementById('submitBtn');
+  const maxFileSize = 10 * 1024 * 1024;
+  const allowed = /\.(pdf|doc|docx|jpg|jpeg|png)$/i;
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    status.className = 'status';
+    status.textContent = '';
+    const cv = document.getElementById('cv').files[0];
+    const cover = document.getElementById('cover').files[0];
+    const files = [cv, cover, ...document.getElementById('supporting').files].filter(Boolean);
+
+    if (!cv || !cover) {
+      status.className = 'status err';
+      status.textContent = 'Please attach both your CV and cover letter before submitting.';
+      return;
+    }
+    for (const file of files) {
+      if (!allowed.test(file.name)) {
+        status.className = 'status err';
+        status.textContent = 'Unsupported file type: ' + file.name + '. Please use PDF, DOC, DOCX, JPG or PNG.';
+        return;
+      }
+      if (file.size > maxFileSize) {
+        status.className = 'status err';
+        status.textContent = file.name + ' exceeds the recommended 10 MB file limit.';
+        return;
+      }
+    }
+
+    button.disabled = true;
+    button.textContent = 'Submitting…';
+    try {
+      const response = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: {'Accept':'application/json'} });
+      if (!response.ok) throw new Error('The application server returned an error (' + response.status + ').');
+      status.className = 'status ok';
+      status.textContent = 'Your application has been submitted. Thank you for your interest.';
+      form.reset();
+    } catch (error) {
+      status.className = 'status err';
+      status.textContent = 'Your application could not be sent. This page needs to be connected to its secure application email server. Please contact the recruitment administrator. (' + error.message + ')';
+    } finally {
+      button.disabled = false;
+      button.textContent = 'Submit application';
+    }
+  });
+})();
+</script>
+</body>
+</html>
